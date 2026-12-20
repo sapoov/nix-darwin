@@ -5,7 +5,6 @@
     fzf
     jdk27
     jq
-    skhd
     tmux
     vim
     zoxide

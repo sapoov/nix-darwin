@@ -2,7 +2,7 @@
 {
   imports = [
     ./packages.nix
-    ./yabai.nix
+    ./aerospace.nix
   ];
 
   home.stateVersion = "27.05";
@@ -11,16 +11,37 @@
     ".bashrc".source = ./dotfiles/bashrc;
     ".vimrc".source = ./dotfiles/vimrc;
     ".zprofile".source = ./dotfiles/zprofile;
-    ".zshrc".source = ./dotfiles/zshrc;
+  };
+
+  programs.zsh = {
+    enable = true;
+    oh-my-zsh = {
+      enable = true;
+      theme = "alanpeabody";
+      plugins = [ "git" "tmux" ];
+    };
+    initExtra = ''
+      export MANPATH="/usr/local/man:$MANPATH"
+
+      alias cls=clear
+      alias cd=z
+      alias skim='open -a Skim'
+
+      export PATH=$PATH:/Users/sally/.local/bin
+      export PATH=$PATH:/Users/sally/.local/scripts
+      export PATH=$PATH:/Users/sally/.cargo/bin
+      export AVENV=/Users/sally/Development/ares/AresVenv/bin/activate
+
+      function sares() {
+        source /Users/sally/Development/AresVenv/bin/activate
+      }
+
+      eval "$(zoxide init zsh)"
+    '';
   };
 
   xdg.configFile = {
     "alacritty/alacritty.toml".source = ./dotfiles/alacritty.toml;
-    "skhd/skhdrc".source = pkgs.replaceVars ./dotfiles/skhdrc {
-      alacrittyApp = "${pkgs.alacritty}/Applications/Alacritty.app";
-      yabai = lib.getExe pkgs.yabai;
-      jq = lib.getExe pkgs.jq;
-    };
     "tmux/tmux.conf".source = ./dotfiles/tmux.conf;
   };
 }

@@ -13,7 +13,6 @@ in
     ./homebrew.nix
     ./keyboard.nix
     ./trackpad.nix
-    ./windows.nix
   ];
 
   nixpkgs.hostPlatform = hostPlatform;
