@@ -17,6 +17,7 @@
   xdg.configFile = {
     "alacritty/alacritty.toml".source = ./dotfiles/alacritty.toml;
     "skhd/skhdrc".source = pkgs.replaceVars ./dotfiles/skhdrc {
+      alacrittyApp = "${pkgs.alacritty}/Applications/Alacritty.app";
       yabai = lib.getExe pkgs.yabai;
       jq = lib.getExe pkgs.jq;
     };

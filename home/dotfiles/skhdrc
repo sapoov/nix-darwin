@@ -20,7 +20,7 @@ shift + alt - 9 : @yabai@ -m window --space 9
 
 # apps
 
-alt - return : open -a Alacritty
+alt - return : open -a "@alacrittyApp@"
 alt - s : open -a Orion
 alt - c : open -a Visual\ Studio\ Code
 
