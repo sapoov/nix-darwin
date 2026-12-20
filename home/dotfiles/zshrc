@@ -1,0 +1,28 @@
+export ZSH="$HOME/.oh-my-zsh"
+
+ZSH_THEME="alanpeabody"
+
+DISABLE_LS_COLORS="true"
+
+plugins=(git tmux)
+
+ZSH_TMUX_AUTOSTART=true
+
+source $ZSH/oh-my-zsh.sh
+
+export MANPATH="/usr/local/man:$MANPATH"
+
+alias cls=clear
+alias cd=z
+alias skim='open -a Skim'
+
+export PATH=$PATH:/Users/sally/.local/bin
+export PATH=$PATH:/Users/sally/.local/scripts
+export PATH=$PATH:/Users/sally/.cargo/bin
+export AVENV=/Users/sally/Development/ares/AresVenv/bin/activate
+
+function sares() {
+  source /Users/sally/Development/AresVenv/bin/activate
+}
+
+eval "$(zoxide init zsh)"

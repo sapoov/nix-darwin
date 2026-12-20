@@ -1,0 +1,34 @@
+yabai -m config layout float
+# float
+
+yabai -m config top_padding    12
+yabai -m config bottom_padding 12
+yabai -m config left_padding   12
+yabai -m config right_padding  12
+yabai -m config window_gap     12
+
+# yabai -m config external_bar    "all:35:0"
+
+# focus follows mouse
+yabai -m config mouse_follows_focus          off
+yabai -m config focus_follows_mouse          off #autofocus
+
+# set mouse interaction modifier key (default: fn)
+yabai -m config mouse_modifier alt
+
+# set modifier + left-click drag to move window (default: move)
+yabai -m config mouse_action1 move
+
+# set modifier + right-click drag to resize window (default: resize)
+yabai -m config mouse_action2 resize
+
+# yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Finder$' event=window_created action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+# yabai -m signal --add app='^Finder$' event=window_destroyed action='yabai -m space --focus next; sleep 0.01; yabai -m space --focus prev'
+
+yabai -m rule --add app="^ATV Remote$" manage=off
+yabai -m rule --add app="^Zotero$" manage=off
+yabai -m rule --add app="^Stickies$" manage=off
+yabai -m rule --add app=".*" sub-layer=normal
+

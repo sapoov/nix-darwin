@@ -1,0 +1,26 @@
+
+# yabai config
+
+alt - b : @yabai@ -m space --layout $(@yabai@ -m query --spaces --space | @jq@ -r 'if .type == "bsp" then "float" else "bsp" end')
+
+alt - q : @yabai@ -m window --close
+
+alt - f : @yabai@ -m window --toggle zoom-fullscreen
+shift + alt - f : @yabai@ -m window --toggle native-fullscreen
+
+shift + alt - 1 : @yabai@ -m window --space 1
+shift + alt - 2 : @yabai@ -m window --space 2
+shift + alt - 3 : @yabai@ -m window --space 3
+shift + alt - 4 : @yabai@ -m window --space 4
+shift + alt - 5 : @yabai@ -m window --space 5
+shift + alt - 6 : @yabai@ -m window --space 6
+shift + alt - 7 : @yabai@ -m window --space 7
+shift + alt - 8 : @yabai@ -m window --space 8
+shift + alt - 9 : @yabai@ -m window --space 9
+
+# apps
+
+alt - return : open -a Alacritty
+alt - s : open -a Orion
+alt - c : open -a Visual\ Studio\ Code
+

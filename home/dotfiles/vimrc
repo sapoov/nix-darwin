@@ -1,0 +1,119 @@
+
+let mapleader = " "
+let maplocalleader = ","
+
+if &compatible
+  set nocompatible
+endif
+
+" plug
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+" autorun plug install if uninstalled plugins
+autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  \| PlugInstall --sync | source $MYVIMRC
+\| endif
+
+call plug#begin()
+
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+Plug 'lambdalisue/vim-fern'
+Plug 'lambdalisue/vim-fern-hijack'
+
+call plug#end()
+
+" colorscheme
+syntax on
+set termguicolors
+let g:gruber_transparent_bg = 0
+" Clear background colors whenever a colorscheme loads
+augroup TransparentBackground
+  autocmd!
+  autocmd ColorScheme * highlight Normal guibg=NONE ctermbg=NONE
+  autocmd ColorScheme * highlight NonText guibg=NONE ctermbg=NONE
+  autocmd ColorScheme * highlight EndOfBuffer guibg=NONE ctermbg=NONE
+  autocmd ColorScheme * highlight LineNr guibg=NONE ctermbg=NONE
+  autocmd ColorScheme * highlight SignColumn guibg=NONE ctermbg=NONE
+augroup END
+colorscheme desert
+
+" lsp
+function! s:on_lsp_buffer_enabled() abort
+    setlocal omnifunc=lsp#complete
+    setlocal signcolumn=yes
+    if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
+    nmap <buffer> gd <plug>(lsp-definition)
+    nmap <buffer> gs <plug>(lsp-document-symbol-search)
+    nmap <buffer> gS <plug>(lsp-workspace-symbol-search)
+    nmap <buffer> gr <plug>(lsp-references)
+    nmap <buffer> gi <plug>(lsp-implementation)
+    nmap <buffer> gt <plug>(lsp-type-definition)
+    nmap <buffer> <leader>rn <plug>(lsp-rename)
+    nmap <buffer> [g <plug>(lsp-previous-diagnostic)
+    nmap <buffer> ]g <plug>(lsp-next-diagnostic)
+    nmap <buffer> K <plug>(lsp-hover)
+    nnoremap <buffer> <expr><c-f> lsp#scroll(+4)
+    nnoremap <buffer> <expr><c-d> lsp#scroll(-4)
+
+    let g:lsp_format_sync_timeout = 1000
+    autocmd! BufWritePre *.rs,*.go call execute('LspDocumentFormatSync')
+    
+    " refer to doc to add more commands
+endfunction
+
+inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
+inoremap <expr> <cr> pumvisible() ? asyncomplete#close_popup() . "\<cr>" : "\<cr>"
+
+let g:asyncomplete_auto_popup = 0
+function! s:check_back_space() abort
+    let col = col('.') - 1
+    return !col || getline('.')[col - 1]  =~ '\s'
+endfunction
+inoremap <silent><expr> <TAB>
+  \ pumvisible() ? "\<C-n>" :
+  \ <SID>check_back_space() ? "\<TAB>" :
+  \ asyncomplete#force_refresh()
+inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
+
+set pumheight=10
+
+" fern
+nnoremap <silent> <Leader>e :Fern . -drawer -reveal=% -toggle<CR>
+function! s:init_fern() abort
+  " Map lowercase 'n' to create a new file or directory (trailing '/' for dir)
+  nmap <buffer> n <Plug>(fern-action-new-path)
+  
+  " Map 'H' to toggle hidden files (dotfiles)
+  nmap <buffer> H <Plug>(fern-action-hidden:toggle)
+endfunction
+augroup fern_custom
+  autocmd!
+  autocmd FileType fern call s:init_fern()
+augroup END
+
+set noerrorbells
+set visualbell
+set t_vb=
+
+set clipboard+=unnamed
+
+set tabstop=2
+set shiftwidth=2
+set softtabstop=2
+set expandtab
+set smarttab
+
+set ai "Auto indent
+set si "Smart indent
+set wrap "Wrap lines
+
+
