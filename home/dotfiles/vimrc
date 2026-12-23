@@ -42,9 +42,10 @@ augroup TransparentBackground
   autocmd ColorScheme * highlight LineNr guibg=NONE ctermbg=NONE
   autocmd ColorScheme * highlight SignColumn guibg=NONE ctermbg=NONE
 augroup END
-colorscheme desert
+colorscheme sorbet
 
 " lsp
+let g:lsp_diagnostics_enabled = 0
 function! s:on_lsp_buffer_enabled() abort
     setlocal omnifunc=lsp#complete
     setlocal signcolumn=yes
@@ -72,6 +73,20 @@ inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
 inoremap <expr> <cr> pumvisible() ? asyncomplete#close_popup() . "\<cr>" : "\<cr>"
+
+function! s:ToggleLspDiagnostics() abort
+  if g:lsp_diagnostics_enabled
+    let g:lsp_diagnostics_enabled = 0
+    call lsp#internal#diagnostics#_disable()
+    echo 'LSP Diagnostics: OFF'
+  else
+    let g:lsp_diagnostics_enabled = 1
+    call lsp#internal#diagnostics#_enable()
+    echo 'LSP Diagnostics: ON'
+  endif
+endfunction
+
+nnoremap <silent> <leader>d :call <SID>ToggleLspDiagnostics()<CR>
 
 let g:asyncomplete_auto_popup = 0
 function! s:check_back_space() abort

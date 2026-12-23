@@ -8,5 +8,6 @@
     tmux
     vim
     zoxide
+    entr
   ];
 }

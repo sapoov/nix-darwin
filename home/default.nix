@@ -20,7 +20,9 @@
       theme = "alanpeabody";
       plugins = [ "git" "tmux" ];
     };
-    initExtra = ''
+
+    initContent = lib.mkBefore ''
+      export ZSH_TMUX_AUTOSTART="true"
       export MANPATH="/usr/local/man:$MANPATH"
 
       alias cls=clear

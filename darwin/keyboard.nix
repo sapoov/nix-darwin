@@ -1,8 +1,8 @@
 {
   system.defaults.NSGlobalDomain = {
     AppleKeyboardUIMode = 0;
-    InitialKeyRepeat = 20;
-    KeyRepeat = 4;
+    InitialKeyRepeat = 15;
+    KeyRepeat = 2;
     NSAutomaticCapitalizationEnabled = false;
     NSAutomaticPeriodSubstitutionEnabled = false;
   };

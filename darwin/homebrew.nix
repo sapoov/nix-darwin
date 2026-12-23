@@ -14,12 +14,13 @@
 
     casks = [
       "font-jetbrains-mono-nerd-font"
-      "orion"
       "skim"
-      "tornikegomareli/tap/spacewalk"
+      "search-browser"
       "visual-studio-code"
       "zotero"
       "lulu"
+      "cloudflare-warp"
+      "easy-move+resize"
     ];
   };
 }
